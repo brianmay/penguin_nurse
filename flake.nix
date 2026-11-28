@@ -2,7 +2,7 @@
   description = "Medical Records";
 
   inputs.flake-utils.url = "github:numtide/flake-utils";
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   inputs.rust-overlay.url = "github:oxalica/rust-overlay";
   inputs.devenv.url = "github:cachix/devenv";
@@ -232,7 +232,10 @@
             version = "${cargoToml.package.version}-${rev}";
             src = ./.;
             strictDeps = true;
-            buildInputs = [ pkgs.openssl ];
+            buildInputs = [
+              pkgs.openssl
+              pkgs-unstable.aws-lc
+            ];
             nativeBuildInputs = [
               dioxus-cli
               rustPlatform
@@ -273,7 +276,10 @@
             version = "${cargoToml.package.version}-${rev}";
             src = ./.;
             strictDeps = true;
-            buildInputs = [ pkgs.openssl ];
+            buildInputs = [
+              pkgs.openssl
+              pkgs-unstable.aws-lc
+            ];
             nativeBuildInputs = [
               rustPlatform
               postgres
