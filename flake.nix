@@ -261,7 +261,7 @@
             '';
             cargoLock.lockFile = ./Cargo.lock;
             cargoLock.outputHashes = {
-              "axum-login-0.18.0" = "sha256-CxxVN0uEicYW+mgyqWWw6sn+jXe64xkJZLbFWaXUeKM=";
+              "axum-login-0.19.0" = "sha256-Au6iGNZ4pkOC8ArlV9ESil5nD1Ce+EXfeTqrMaAdUjw=";
             };
             meta.mainProgram = "server";
           };
@@ -303,7 +303,7 @@
             '';
             cargoLock.lockFile = ./Cargo.lock;
             cargoLock.outputHashes = {
-              "axum-login-0.18.0" = "sha256-CxxVN0uEicYW+mgyqWWw6sn+jXe64xkJZLbFWaXUeKM=";
+              "axum-login-0.19.0" = "sha256-Au6iGNZ4pkOC8ArlV9ESil5nD1Ce+EXfeTqrMaAdUjw=";
             };
             meta = {
               description = "CLI tool to validate Penguin Nurse database records";
