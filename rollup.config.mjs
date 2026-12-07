@@ -1,4 +1,4 @@
-import copy from 'rollup-plugin-copy'
+import { copyFileSync } from 'node:fs'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
 import replace from '@rollup/plugin-replace'
 import terser from '@rollup/plugin-terser'
@@ -22,14 +22,12 @@ export default [
                 },
             }),
             nodeResolve(),
-            copy({
-                targets: [
-                    {
-                        src: 'node_modules/@undecaf/zbar-wasm/dist/zbar.wasm',
-                        dest: './assets/'
-                    }
-                ],
-            }),
+            {
+                name: 'copy-zbar-wasm',
+                buildEnd() {
+                    copyFileSync('node_modules/@undecaf/zbar-wasm/dist/zbar.wasm', './assets/zbar.wasm')
+                },
+            },
             terser(),
         ],
     },
