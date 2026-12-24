@@ -134,3 +134,7 @@ version = "4.0.7"
 ecosystem = "npm"
 vulnerability.ignore = true
 reason = "GHSA-fc5q-39xc-vjpf has no patched version; this transitive dependency is dev-only and not shipped with the application"
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0717"
+reason = "tao is used by optional Dioxus desktop builds, not web/server; dioxus-desktop 0.7.10 requires tao 0.34 and must be updated before the 0.37.2 fix can be used"
