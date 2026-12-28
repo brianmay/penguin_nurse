@@ -1,55 +1,27 @@
 use std::sync::Arc;
 
 use dioxus::prelude::*;
-use jiff::civil::Date;
 
-use components::{consumables, navbar::Navbar, schedules, timeline, users};
 use dioxus_fullstack::{ServerFnError, use_server_future};
-use dioxus_router::{Routable, Router};
-use penguin_nurse::models::{User, UserId};
-use views::{
-    ConsumableList, Home, IncompleteList, Login, Logout, ScheduleList, TimelineList, UserDetail,
-    UserList, get_user,
-};
+use dioxus_router::Router;
+use penguin_nurse::models::User;
+
+use views::get_user;
 
 pub use penguin_nurse::models;
 pub use penguin_nurse::validation;
+pub use route::Route;
 
 mod components;
 mod dt;
 mod forms;
 mod functions;
+mod route;
 mod version;
 mod views;
 
 #[cfg(feature = "server")]
 mod server;
-
-#[derive(Debug, Clone, Routable, PartialEq)]
-#[rustfmt::skip]
-enum Route {
-    #[route("/login")]
-    Login {},
-    #[route("/logout")]
-    Logout {},
-    #[layout(Navbar)]
-    #[route("/")]
-    Home {  },
-    #[route("/incomplete")]
-    IncompleteList { },
-    #[route("/:date?:dialog")]
-    TimelineList { date: Date, dialog: timeline::DialogReference},
-    #[route("/users?:dialog")]
-    UserList { dialog: users::ListDialogReference },
-    #[route("/users/:user_id?:dialog")]
-    UserDetail { user_id: UserId, dialog: users::DetailsDialogReference },
-    #[route("/consumables?:dialog")]
-    ConsumableList {dialog: consumables::ListDialogReference },
-    #[route("/schedules?:dialog")]
-    ScheduleList { dialog: schedules::ListDialogReference },
-    #[route("/:..segments")]
-    NotFound { segments: Vec<String> },
-}
 
 const FAVICON_SVG: Asset = asset!("/assets/favicon.svg");
 const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
