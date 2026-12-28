@@ -90,14 +90,14 @@ impl Client {
         Ok(client)
     }
 
-    pub fn get_auth_url(&self, origin_url: &str) -> String {
+    pub fn get_auth_url(&self, origin_url: &str) -> Result<String, Error> {
         let auth_url = self.oidc_client.auth_url(&Options {
             scope: Some(self.config.scopes.to_string()),
             state: Some(origin_url.to_string()),
             ..Default::default()
-        });
+        })?;
 
-        auth_url.into()
+        Ok(auth_url.into())
     }
 
     async fn login(&self, code: &str, pool: &DatabasePool) -> Result<User, Error> {
@@ -188,5 +188,63 @@ impl Client {
         };
 
         Ok(user)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn client(authorization_endpoint: &str) -> Client {
+        let provider: openid::Config = serde_json::from_value(serde_json::json!({
+            "issuer": "https://example.com",
+            "authorization_endpoint": authorization_endpoint,
+            "token_endpoint": "https://example.com/token",
+            "jwks_uri": "https://example.com/jwks",
+            "response_types_supported": ["code"]
+        }))
+        .unwrap();
+        let config = Config {
+            issuer: "https://example.com".into(),
+            client_id: "client".into(),
+            client_secret: String::new(),
+            redirect_uri: "https://app.example.com/callback".into(),
+            scopes: "openid profile".into(),
+        };
+        let oidc_client = OpenIdClient::new(
+            provider.into(),
+            config.client_id.clone(),
+            config.client_secret.clone(),
+            Some(config.redirect_uri.clone()),
+            Default::default(),
+            None,
+        );
+        Client {
+            oidc_client,
+            config,
+        }
+    }
+
+    #[test]
+    fn auth_url_preserves_scope_and_state() {
+        let url = client("https://example.com/authorize")
+            .get_auth_url("/home")
+            .unwrap();
+        let url = Url::parse(&url).unwrap();
+        let params: std::collections::HashMap<_, _> = url.query_pairs().collect();
+        assert_eq!(url.path(), "/authorize");
+        assert_eq!(
+            params.get("scope").map(|v| v.as_ref()),
+            Some("openid profile")
+        );
+        assert_eq!(params.get("state").map(|v| v.as_ref()), Some("/home"));
+    }
+
+    #[test]
+    fn auth_url_propagates_insecure_endpoint_error() {
+        assert!(matches!(
+            client("http://example.com/authorize").get_auth_url("/"),
+            Err(Error::OpenId(openid::error::Error::Insecure(_)))
+        ));
     }
 }
