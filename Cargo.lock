@@ -3430,9 +3430,9 @@ dependencies = [
 
 [[package]]
 name = "jiff-diesel"
-version = "1.0.1"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b4cc52e771f0889a15a3d886eb131afa1aed9e94d43af2347900bfd25d75ab8"
+checksum = "b32fea3e777a9be6b775ebcc6d3322dc52ff4d48c9d0ebf9633fd14f8126e28e"
 dependencies = [
  "diesel",
  "jiff",
