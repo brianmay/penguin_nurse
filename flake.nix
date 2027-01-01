@@ -27,9 +27,9 @@
         wasm-bindgen-cli = pkgs.buildWasmBindgenCli rec {
           src = pkgs.fetchCrate {
             pname = "wasm-bindgen-cli";
-            version = "0.2.130";
+            version = "0.2.132";
             registryDl = "https://static.crates.io/crates";
-            hash = "sha256-9Og1O/6/VC3sc5hBjoIWBErmLW2UHGMsTQO+6+m/dng=";
+            hash = "sha256-ddpH57MuSIbFPA6x5Gjn17JoWQ4Nlsipw6cU4GGBVsk=";
           };
           # src = pkgs.fetchFromGitHub {
           #   owner = "rustwasm";
@@ -41,7 +41,7 @@
           cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
             inherit src;
             inherit (src) pname version;
-            hash = "sha256-j81sUf1m5yXU4FJfGj7GV+hdqVCV8mRmNb0QIsMCjqw=";
+            hash = "sha256-yvbjaXTk8Mk0ETP4NJAzbS8hJffCgxFDoMsVeE25YH0=";
             # hash = pkgs.lib.fakeHash;
           };
         };
