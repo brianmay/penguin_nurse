@@ -29,7 +29,7 @@
             pname = "wasm-bindgen-cli";
             version = "0.2.132";
             registryDl = "https://static.crates.io/crates";
-            hash = "sha256-ddpH57MuSIbFPA6x5Gjn17JoWQ4Nlsipw6cU4GGBVsk=";
+            hash = "sha256-0pbTFWToqP5jwtI3gB4b22w3nOTHJX79sV8hlV+4Vr4=";
           };
           # src = pkgs.fetchFromGitHub {
           #   owner = "rustwasm";
