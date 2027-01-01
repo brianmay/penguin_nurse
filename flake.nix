@@ -24,27 +24,39 @@
         pkgs = inputs.nixpkgs.legacyPackages.${system}.extend (import rust-overlay);
         pkgs-unstable = nixpkgs-unstable.legacyPackages.${system};
 
-        wasm-bindgen-cli = pkgs.buildWasmBindgenCli rec {
-          src = pkgs.fetchCrate {
-            pname = "wasm-bindgen-cli";
-            version = "0.2.130";
-            registryDl = "https://static.crates.io/crates";
-            hash = "sha256-9Og1O/6/VC3sc5hBjoIWBErmLW2UHGMsTQO+6+m/dng=";
-          };
-          # src = pkgs.fetchFromGitHub {
-          #   owner = "rustwasm";
-          #   repo = "wasm-bindgen";
-          #   rev = "0.2.106";
-          #   sha256sha256-zRawtjxMOdTMX+mZaiNR3YYfTiZJhf9qj7kXSSeMxrc=UWk=";
-          # };
+        wasm-bindgen-cli =
+          (pkgs.buildWasmBindgenCli rec {
+            src = pkgs.fetchCrate {
+              pname = "wasm-bindgen-cli";
+              version = "0.2.132";
+              registryDl = "https://static.crates.io/crates";
+              hash = "sha256-0pbTFWToqP5jwtI3gB4b22w3nOTHJX79sV8hlV+4Vr4=";
+            };
+            # src = pkgs.fetchFromGitHub {
+            #   owner = "rustwasm";
+            #   repo = "wasm-bindgen";
+            #   rev = "0.2.106";
+            #   sha256sha256-zRawtjxMOdTMX+mZaiNR3YYfTiZJhf9qj7kXSSeMxrc=UWk=";
+            # };
 
-          cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
-            inherit src;
-            inherit (src) pname version;
-            hash = "sha256-j81sUf1m5yXU4FJfGj7GV+hdqVCV8mRmNb0QIsMCjqw=";
-            # hash = pkgs.lib.fakeHash;
-          };
-        };
+            cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+              inherit src;
+              inherit (src) pname version;
+              hash = "sha256-yvbjaXTk8Mk0ETP4NJAzbS8hJffCgxFDoMsVeE25YH0=";
+              # hash = pkgs.lib.fakeHash;
+            };
+          }).overrideAttrs
+          (_: {
+            # 0.2.132's new ureq dependency defaults to rustls-tls
+            # (rustls -> aws-lc-rs -> aws-lc-sys), and our nixpkgs pin
+            # (nixos-26.11) exports AWS_LC_SYS_USE_SYSTEM=1 in its generic
+            # cargo-setup-hook, which makes aws-lc-sys hard-fail here
+            # without a system AWS-LC. Build with upstream's supported
+            # native-tls feature instead, which uses the openssl
+            # buildWasmBindgenCli already links.
+            cargoBuildNoDefaultFeatures = true;
+            cargoBuildFeatures = [ "native-tls" ];
+          });
 
         dioxus-cli = pkgs.callPackage ./nix/dioxus-cli.nix { };
         # dioxus-cli = pkgs.dioxus-cli;
@@ -261,7 +273,7 @@
             '';
             cargoLock.lockFile = ./Cargo.lock;
             cargoLock.outputHashes = {
-              "axum-login-0.19.0" = "sha256-Au6iGNZ4pkOC8ArlV9ESil5nD1Ce+EXfeTqrMaAdUjw=";
+              "axum-login-0.19.0" = "sha256-okIc20bjRe2uIO6mANN7XXMYxz7/6utM8EEUQyGAuS8=";
             };
             meta.mainProgram = "server";
           };
@@ -303,7 +315,7 @@
             '';
             cargoLock.lockFile = ./Cargo.lock;
             cargoLock.outputHashes = {
-              "axum-login-0.19.0" = "sha256-Au6iGNZ4pkOC8ArlV9ESil5nD1Ce+EXfeTqrMaAdUjw=";
+              "axum-login-0.19.0" = "sha256-okIc20bjRe2uIO6mANN7XXMYxz7/6utM8EEUQyGAuS8=";
             };
             meta = {
               description = "CLI tool to validate Penguin Nurse database records";
